@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Academic Record</title>
+</head>
+<body>
+
+<h1>Add Academic Record</h1>
+
+<form id="recordForm">
+
+<input type="text" id="name" placeholder="Student Name" required>
+<br><br>
+
+<input type="text" id="rollNumber" placeholder="Roll Number" required>
+<br><br>
+
+<input type="text" id="semester" placeholder="Semester" required>
+<br><br>
+
+<input type="text" id="subject" placeholder="Subject" required>
+<br><br>
+
+<input type="text" id="marks" placeholder="Marks" required>
+<br><br>
+
+<input type="text" id="cgpa" placeholder="CGPA" required>
+<br><br>
+
+<button type="submit">Add Record</button>
+
+</form>
+
+<script>
+
+document.getElementById("recordForm")
+.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const data = {
+
+name:
+document.getElementById("name").value,
+
+rollNumber:
+document.getElementById("rollNumber").value,
+
+semester:
+document.getElementById("semester").value,
+
+subject:
+document.getElementById("subject").value,
+
+marks:
+document.getElementById("marks").value,
+
+cgpa:
+document.getElementById("cgpa").value
+
+};
+
+const response = await fetch(
+"http://localhost:5000/addRecord",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body: JSON.stringify(data)
+}
+);
+
+const result = await response.json();
+
+alert(result.message);
+
+});
+
+</script>
+
+</body>
+</html>

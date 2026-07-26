@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Academic Record</title>
+</head>
+<body>
+
+<h1>View Academic Record</h1>
+
+<input type="text" id="rollNumber" placeholder="Enter Roll Number">
+
+<button onclick="getRecord()">
+View Record
+</button>
+
+<div id="result"></div>
+
+<script>
+
+async function getRecord() {
+
+const rollNumber =
+document.getElementById("rollNumber").value;
+
+alert("Sending Request");
+
+try {
+
+const response = await fetch(
+"http://localhost:5000/getRecord",
+{
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+rollNumber: rollNumber
+})
+}
+);
+
+const data = await response.json();
+
+if(data.success){
+
+document.getElementById("result").innerHTML =
+`
+<h3>Student Details</h3>
+<p>Name: ${data.data.name}</p>
+<p>Semester: ${data.data.semester}</p>
+<p>Subject: ${data.data.subject}</p>
+<p>Marks: ${data.data.marks}</p>
+<p>CGPA: ${data.data.cgpa}</p>
+`;
+
+}
+else{
+
+alert("Record Not Found");
+
+}
+
+}
+catch(error){
+
+alert("ERROR: " + error);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
